@@ -33,5 +33,10 @@ public class YYEnemyMovement : MonoBehaviour
         {
             collision.gameObject.SetActive(false);
         }
+
+        else if (collision.CompareTag("Bullet"))
+        {
+            Destroy(gameObject);
+        }
     }
 }

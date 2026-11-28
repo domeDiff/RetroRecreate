@@ -1,18 +1,41 @@
 
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class YYPlayerAttack : MonoBehaviour
 {
     [SerializeField] private GameObject prefab;
-    YYBullet yYBullet;
+    [SerializeField] private float cooldown = 1f;
+
+    private float cooldownTimer = 0f;
+
+    private void Update()
+    {
+        if(cooldownTimer > 0f)
+        {
+            cooldownTimer -= Time.deltaTime;
+        }
+    }
+
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (cooldownTimer > 0f)
+            return;
+
         Debug.Log("Hit: " + collision.gameObject.name);
 
-        Instantiate(prefab, transform.position, Quaternion.identity);
+        GameObject bullet = Instantiate(prefab, transform.position, Quaternion.identity);
 
-        yYBullet.EnemyPos(collision.transform.position);
+        YYBullet yYBullet = bullet.GetComponent<YYBullet>();
+
+        if(yYBullet != null)
+        {
+            yYBullet.EnemyPos(collision.transform.position);
+        }
+
+        cooldownTimer = cooldown;
     }
 }

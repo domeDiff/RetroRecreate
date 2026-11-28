@@ -1,10 +1,27 @@
+using System;
+using System.ComponentModel.Design.Serialization;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class YYBullet : MonoBehaviour
 {
-    public void EnemyPos(Vector3 enemyPos)
+    private Vector3 enemyPos;
+    [SerializeField] private float speed = 5f;
+    [SerializeField] private float cooldown = 1f;
+    public void EnemyPos(Vector3 position)
     {
-        transform.position = Vector3.MoveTowards(transform.position, enemyPos, .5f);
+        enemyPos = position;
+    }
+
+    private void Update()
+    {
+        cooldown -= Time.deltaTime;
+
+        if(cooldown <= 0f)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, enemyPos, speed * Time.deltaTime);
+            cooldown = 1f;
+        }
+
     }
 }

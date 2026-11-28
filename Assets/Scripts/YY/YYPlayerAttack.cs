@@ -1,4 +1,5 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class YYPlayerAttack : MonoBehaviour
@@ -15,6 +16,6 @@ public class YYPlayerAttack : MonoBehaviour
             0.2f
         );
 
-        Instantiate(prefab, spawnPosition, Quaternion.identity);
+        
     }
 }

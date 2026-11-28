@@ -6,6 +6,8 @@ TagManager:
   tags:
   - SSSPlayer
   - YYPlayer
+  - Bullet
+  - YYEnemy
   layers:
   - Default
   - TransparentFX

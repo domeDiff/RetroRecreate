@@ -14,8 +14,14 @@ public class YYBullet : MonoBehaviour
 
     private void Update()
     {
-
         transform.position = Vector3.MoveTowards(transform.position, enemyPos, speed * Time.deltaTime);
+    }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("YYEnemy"))
+        {
+            Destroy(gameObject);
+        }
     }
 }

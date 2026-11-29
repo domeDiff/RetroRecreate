@@ -3,11 +3,15 @@ using UnityEngine;
 
 public class YYEnemyMovement : MonoBehaviour
 {
-    private Transform player;
+ 
     [SerializeField] private float moveSpeed = 3f;
 
+
+    private Transform player;
+    private YYExp yYExp;
     private void Awake()
     {
+        yYExp = GetComponent<YYExp>();
         GameObject playerObject = GameObject.FindGameObjectWithTag("YYPlayer");
 
         if (playerObject != null)
@@ -36,7 +40,12 @@ public class YYEnemyMovement : MonoBehaviour
 
         else if (collision.CompareTag("Bullet"))
         {
+            if(yYExp != null)
+            {
+                yYExp.InstantiateExp(true);
+            }
             Destroy(gameObject);
+
         }
     }
 }

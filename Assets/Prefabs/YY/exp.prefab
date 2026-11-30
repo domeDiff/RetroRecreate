@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 447013358528542197}
   - component: {fileID: 1926223494574833904}
-  - component: {fileID: 3198458917801924243}
   - component: {fileID: 3274013090521827199}
+  - component: {fileID: 6335679136584322664}
   m_Layer: 0
   m_Name: exp
   m_TagString: Untagged
@@ -93,19 +93,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &3198458917801924243
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8327920611669788130}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f876b2635dfb47c49a7925d86843bd63, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::YYExpManager
-  expSlider: {fileID: 0}
 --- !u!61 &3274013090521827199
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -152,3 +139,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.8828125, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &6335679136584322664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8327920611669788130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f876b2635dfb47c49a7925d86843bd63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YYExpManager
+  expSlider: {fileID: 0}

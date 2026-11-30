@@ -27,6 +27,9 @@ public class YYPlayerAttack : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
+        if (!collision.CompareTag("YYEnemy"))
+            return;
+
         if (cooldownTimer > 0f)
             return;
 
@@ -34,9 +37,8 @@ public class YYPlayerAttack : MonoBehaviour
 
         GameObject bullet = Instantiate(prefab, transform.position, Quaternion.identity);
 
-        YYBullet yYBullet = bullet.GetComponent<YYBullet>();
-
-        if (yYBullet != null)
+        
+        if (bullet.TryGetComponent<YYBullet>(out var yYBullet))
         {
             yYBullet.EnemyPos(collision.transform.position);
         }

@@ -6,6 +6,7 @@ public class YYUIMananger : MonoBehaviour
 {
     public static YYUIMananger Instance;
     [SerializeField] private Slider expCounter;
+    [SerializeField] private GameObject powerUPPanel;
     [SerializeField] private int maxExpPoints = 100;
     private int expScore = 0;
     private void Awake()

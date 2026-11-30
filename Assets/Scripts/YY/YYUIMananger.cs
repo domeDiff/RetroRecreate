@@ -6,7 +6,8 @@ public class YYUIMananger : MonoBehaviour
 {
     public static YYUIMananger Instance;
     [SerializeField] private Slider expCounter;
-    [SerializeField] private GameObject powerUPPanel;
+    [SerializeField] private GameObject mainPowerUPPanel;
+    [SerializeField] private GameObject[] powerUPPanels;
     [SerializeField] private int maxExpPoints = 100;
     private int expScore = 0;
     private void Awake()
@@ -23,12 +24,11 @@ public class YYUIMananger : MonoBehaviour
 
         expCounter.value = expScore;
 
-        if(expPoint >= maxExpPoints)
+        if(expScore >= maxExpPoints)
         {
-            //displayUI
+            PowerUPPanel();
 
             expScore = 0;
-
             ResetSlider();
         }
     }
@@ -37,5 +37,26 @@ public class YYUIMananger : MonoBehaviour
     private void ResetSlider()
     {
         expCounter.value = 0;
+    }
+
+    private void PowerUPPanel()
+    {
+        Time.timeScale = 0;
+        mainPowerUPPanel.SetActive(true);
+
+        foreach (GameObject powerUPPanel in powerUPPanels) {
+            switch (powerUPPanel)
+            {
+                default: 
+                //power up manager
+                break;
+            }
+        }
+    }
+
+
+    private void PowerUpPanel()
+    {
+    //
     }
 }

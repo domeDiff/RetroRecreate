@@ -4,16 +4,29 @@ using UnityEngine.UI;
 
 public class YYUIMananger : MonoBehaviour
 {
+    public static YYUIMananger Instance;
     [SerializeField] private Slider expCounter;
     [SerializeField] private int maxExpPoints = 100;
+    private int expScore = 0;
+    private void Awake()
+    {
+        Instance = this;
 
+        expCounter.minValue = 0;
+        expCounter.maxValue = 100;
+        expCounter.value = 0;
+    }
     public void YYExpManager(int expPoint)
     {
-        expCounter.value = expPoint;
+        expScore += expPoint;
+
+        expCounter.value = expScore;
 
         if(expPoint >= maxExpPoints)
         {
             //displayUI
+
+            expScore = 0;
 
             ResetSlider();
         }

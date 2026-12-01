@@ -50,9 +50,11 @@ public class YYUIMananger : MonoBehaviour
                 case 0: YYPowerUPManager.Instance.DecreaaseCooldown(0.5f);
                 break;
 
-                case 0: YYPowerUPManager.Instance.DecreaaseCooldown(0.5f);
+                case 1: YYPowerUPManager.Instance.EveryXSecSpawn(1);
                     break;
 
+                case 2: YYPowerUPManager.Instance.ScoreMultiplier(2);
+                    break;
             }
         }
     }

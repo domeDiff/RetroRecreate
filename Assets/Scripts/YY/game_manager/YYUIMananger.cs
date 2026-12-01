@@ -47,9 +47,12 @@ public class YYUIMananger : MonoBehaviour
         foreach (GameObject powerUPPanel in powerUPPanels) {
             switch (powerUPPanel)
             {
-                default: 
-                //power up manager
+                case 0: YYPowerUPManager.Instance.DecreaaseCooldown(0.5f);
                 break;
+
+                case 0: YYPowerUPManager.Instance.DecreaaseCooldown(0.5f);
+                    break;
+
             }
         }
     }

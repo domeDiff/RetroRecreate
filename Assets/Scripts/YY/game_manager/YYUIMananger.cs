@@ -1,4 +1,4 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,8 +7,11 @@ public class YYUIMananger : MonoBehaviour
     public static YYUIMananger Instance;
     [SerializeField] private Slider expCounter;
     [SerializeField] private GameObject mainPowerUPPanel;
-    [SerializeField] private GameObject[] powerUPPanels;
     [SerializeField] private int maxExpPoints = 100;
+
+    [Header("Upgrade Settings")]
+    [SerializeField] private YYUpgrades[] allUpgrades;
+    [SerializeField] private YYUpgradeCard[] upgradeCards;
     private int expScore = 0;
     private void Awake()
     {
@@ -43,25 +46,51 @@ public class YYUIMananger : MonoBehaviour
     {
         Time.timeScale = 0;
         mainPowerUPPanel.SetActive(true);
-
-        foreach (GameObject powerUPPanel in powerUPPanels) {
-            switch (powerUPPanel)
-            {
-                case 0: YYPowerUPManager.Instance.DecreaaseCooldown(0.5f);
-                break;
-
-                case 1: YYPowerUPManager.Instance.EveryXSecSpawn(1);
-                    break;
-
-                case 2: YYPowerUPManager.Instance.ScoreMultiplier(2);
-                    break;
-            }
-        }
+        ShowRandomUpgrades();
     }
 
-
-    private void PowerUpPanel()
+    public void SelectUpgade(YYUpgrades upgrade)
     {
-    //
+        YYPowerUPManager.Instance.ApplyUpgrade(upgrade);
+
+        mainPowerUPPanel.SetActive(false);
+
+        Time.timeScale = 1;
+    }
+
+    private void ShowRandomUpgrades()
+    {
+        List<YYUpgrades> availableUpgrades =
+            new List<YYUpgrades>();
+
+        foreach (YYUpgrades upgrade in allUpgrades)
+        {
+            if (YYPowerUPManager.Instance.CanUpgrade(upgrade))
+            {
+                availableUpgrades.Add(upgrade);
+            }
+        }
+
+        for (int i = 0; i < upgradeCards.Length; i++)
+        {
+            if (i < availableUpgrades.Count)
+            {
+                int randomIndex = Random.Range(
+                    0, availableUpgrades.Count
+                );
+
+                YYUpgrades selectedUpgrade =
+                    availableUpgrades[randomIndex];
+
+                availableUpgrades.RemoveAt(randomIndex);
+
+                upgradeCards[i].gameObject.SetActive(true);
+                upgradeCards[i].Setup(selectedUpgrade);
+            }
+            else
+            {
+                upgradeCards[i].gameObject.SetActive(false);
+            }
+        }
     }
 }

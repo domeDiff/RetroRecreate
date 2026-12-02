@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::YYUpgrades
   upgradeName: 'Move Speed '
   description: Increase Movement speed
-  icon: {fileID: 0}
+  icon: {fileID: 1821845483535809030, guid: ecf1d924d0985ed4c914479e0199c34e, type: 3}
   upgradeType: 4
   valuePerLevel: 1
   maxLevel: 5

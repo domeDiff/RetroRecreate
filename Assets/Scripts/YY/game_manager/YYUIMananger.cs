@@ -43,25 +43,15 @@ public class YYUIMananger : MonoBehaviour
     {
         Time.timeScale = 0;
         mainPowerUPPanel.SetActive(true);
-
-        foreach (GameObject powerUPPanel in powerUPPanels) {
-            switch (powerUPPanel)
-            {
-                case 0: YYPowerUPManager.Instance.DecreaaseCooldown(0.5f);
-                break;
-
-                case 1: YYPowerUPManager.Instance.EveryXSecSpawn(1);
-                    break;
-
-                case 2: YYPowerUPManager.Instance.ScoreMultiplier(2);
-                    break;
-            }
-        }
     }
 
-
-    private void PowerUpPanel()
+    public void SelectUpgade(YYUpgrades upgrade)
     {
-    //
+        YYPowerUPManager.Instance.ApplyUpgrade(upgrade);
+
+        mainPowerUPPanel.SetActive(false);
+
+        Time.timeScale = 1;
     }
+
 }

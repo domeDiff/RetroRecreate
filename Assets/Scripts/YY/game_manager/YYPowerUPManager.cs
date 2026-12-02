@@ -33,6 +33,14 @@ public class YYPowerUPManager : MonoBehaviour
 
     public bool CanUpgrade(YYUpgrades upgrade)
     {
+        if (upgrade == null)
+            return false;
+
+        return GetUpgradeLevel(upgrade) < upgrade.maxLevel;
+    }
+
+    public void ApplyUpgrade(YYUpgrades upgrade)
+    {
         if (!CanUpgrade(upgrade))
             return;
 
@@ -40,21 +48,26 @@ public class YYPowerUPManager : MonoBehaviour
 
         upgradeLevels[upgrade] = currentLevel + 1;
 
-        switch()
-    }
+        float value = upgrade.valuePerLevel;
 
-    public void DecreaaseCooldown(float newCooldown)
-    {
+        switch (upgrade.upgradeType)
+        {
+            case YYUpgradeType.Damage:
+                damageMultipier += value;
+                break;
 
-    }
+            case YYUpgradeType.AttackSpeed:
+                attackSpeedMultiplier += value;
+                break;
 
-    public void EveryXSecSpawn(int spawnAttack)
-    {
+            case YYUpgradeType.ProjectileCount:
+                scoreMultiplier += Mathf.RoundToInt(value);
+                break;
 
-    }
+            case YYUpgradeType.MoveSpeed:
+                moveSpeedMulitplier += value;
+                break;
 
-    public void ScoreMultiplier(int multiplier)
-    {
-
+        }
     }
 }

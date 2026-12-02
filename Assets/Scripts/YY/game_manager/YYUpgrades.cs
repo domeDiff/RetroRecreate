@@ -12,7 +12,7 @@ public enum YYUpgradeType
     fileName = "NewUpgrade",
     menuName = "Bullet Heaven/Upgrade"
 )]
-public class YYUpgrades : MonoBehaviour
+public class YYUpgrades : ScriptableObject
 {
     [Header("Upgrade Info")]
     public string upgradeName;

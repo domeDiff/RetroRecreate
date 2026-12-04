@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class YYPlayer : MonoBehaviour
 {
-    public static YYPlayer Instance;
+    public static YYPlayer Instance { get; private set; }
     public float moveSpeed = 5f;
 
     public bool isDead { get; private set; }
@@ -13,6 +13,7 @@ public class YYPlayer : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        Debug.Log("YYPlayer Awake called! Instance assigned.");
     }
     void Start()
     {
@@ -43,6 +44,12 @@ public class YYPlayer : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (isDead)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         rb.linearVelocity = movement * moveSpeed;
     }
 

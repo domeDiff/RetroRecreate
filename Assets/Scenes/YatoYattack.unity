@@ -271,6 +271,7 @@ GameObject:
   - component: {fileID: 137938118}
   - component: {fileID: 137938119}
   - component: {fileID: 137938120}
+  - component: {fileID: 137938121}
   m_Layer: 0
   m_Name: player
   m_TagString: YYPlayer
@@ -412,6 +413,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
+  rb: {fileID: 0}
+  movement: {x: 0, y: 0}
 --- !u!50 &137938120
 Rigidbody2D:
   serializedVersion: 5
@@ -439,6 +442,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &137938121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137938115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f06555dd736eb541bcc66ca383ad0fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YYPlayer
+  moveSpeed: 5
 --- !u!1 &140393116
 GameObject:
   m_ObjectHideFlags: 0
@@ -572,7 +588,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YYEnemySpawner
   enemyPrefab: {fileID: 2804159570129322141, guid: d2d6ed5fb67db8647aec2feba7ef207e, type: 3}
-  player: {fileID: 137938115}
   spawnTimer: 5
 --- !u!4 &168495572
 Transform:
@@ -1316,7 +1331,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YYEnemySpawner
   enemyPrefab: {fileID: 2804159570129322141, guid: d2d6ed5fb67db8647aec2feba7ef207e, type: 3}
-  player: {fileID: 137938115}
   spawnTimer: 3
 --- !u!1 &754811362
 GameObject:
@@ -1529,7 +1543,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YYEnemySpawner
   enemyPrefab: {fileID: 2804159570129322141, guid: d2d6ed5fb67db8647aec2feba7ef207e, type: 3}
-  player: {fileID: 137938115}
   spawnTimer: 1
 --- !u!4 &1046429106
 Transform:

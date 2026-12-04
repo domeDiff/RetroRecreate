@@ -60,11 +60,34 @@ public class YYUIMananger : MonoBehaviour
 
     private void ShowRandomUpgrades()
     {
-        List<YYUpgrades> availableUpgrades =
-            new List<YYUpgrades>();
+        if (YYPowerUPManager.Instance == null)
+        {
+            Debug.LogError("PowerUPManager Instance is missing!");
+            return;
+        }
+
+        if (allUpgrades == null || allUpgrades.Length == 0)
+        {
+            Debug.LogError("All Upgrades array is empty or not assigned!");
+            return;
+        }
+
+        if (upgradeCards == null || upgradeCards.Length == 0)
+        {
+            Debug.LogError("Upgrade Cards array is empty or not assigned!");
+            return;
+        }
+
+        List<YYUpgrades> availableUpgrades = new List<YYUpgrades>();
 
         foreach (YYUpgrades upgrade in allUpgrades)
         {
+            if (upgrade == null)
+            {
+                Debug.LogError("One of the upgrades in All Upgrades is NULL!");
+                continue;
+            }
+
             if (YYPowerUPManager.Instance.CanUpgrade(upgrade))
             {
                 availableUpgrades.Add(upgrade);
@@ -73,14 +96,17 @@ public class YYUIMananger : MonoBehaviour
 
         for (int i = 0; i < upgradeCards.Length; i++)
         {
+            if (upgradeCards[i] == null)
+            {
+                Debug.LogError("Upgrade Card at index " + i + " is NULL!");
+                continue;
+            }
+
             if (i < availableUpgrades.Count)
             {
-                int randomIndex = Random.Range(
-                    0, availableUpgrades.Count
-                );
+                int randomIndex = Random.Range(0, availableUpgrades.Count);
 
-                YYUpgrades selectedUpgrade =
-                    availableUpgrades[randomIndex];
+                YYUpgrades selectedUpgrade = availableUpgrades[randomIndex];
 
                 availableUpgrades.RemoveAt(randomIndex);
 

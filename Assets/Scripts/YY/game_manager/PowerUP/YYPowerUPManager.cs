@@ -61,7 +61,7 @@ public class YYPowerUPManager : MonoBehaviour
                 break;
 
             case YYUpgradeType.ProjectileCount:
-                scoreMultiplier += Mathf.RoundToInt(value);
+                projectileCount += Mathf.RoundToInt(value);
                 break;
 
             case YYUpgradeType.MoveSpeed:

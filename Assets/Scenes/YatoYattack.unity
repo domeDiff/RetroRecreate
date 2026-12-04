@@ -2583,6 +2583,7 @@ GameObject:
   - component: {fileID: 1485047290}
   - component: {fileID: 1485047291}
   - component: {fileID: 1485047292}
+  - component: {fileID: 1485047293}
   m_Layer: 0
   m_Name: WorldManager
   m_TagString: Untagged
@@ -2629,6 +2630,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f876b2635dfb47c49a7925d86843bd63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YYExpManager
+--- !u!114 &1485047293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485047289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c581dde21dc873049a11f3a01c353e81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YYPowerUPManager
+  damageMultipier: 1
+  attackSpeedMultiplier: 1
+  projectileCount: 1
+  scoreMultiplier: 1
+  moveSpeedMulitplier: 1
 --- !u!1 &1531145079
 GameObject:
   m_ObjectHideFlags: 0

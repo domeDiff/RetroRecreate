@@ -572,6 +572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YYEnemySpawner
   enemyPrefab: {fileID: 2804159570129322141, guid: d2d6ed5fb67db8647aec2feba7ef207e, type: 3}
+  player: {fileID: 137938115}
   spawnTimer: 5
 --- !u!4 &168495572
 Transform:
@@ -1315,6 +1316,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YYEnemySpawner
   enemyPrefab: {fileID: 2804159570129322141, guid: d2d6ed5fb67db8647aec2feba7ef207e, type: 3}
+  player: {fileID: 137938115}
   spawnTimer: 3
 --- !u!1 &754811362
 GameObject:
@@ -1466,6 +1468,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 771676853}
   m_CullTransparentMesh: 1
+--- !u!1 &1037046770
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1037046771}
+  m_Layer: 0
+  m_Name: Level_Systme
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1037046771
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1037046770}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1046429104
 GameObject:
   m_ObjectHideFlags: 0
@@ -1496,6 +1529,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YYEnemySpawner
   enemyPrefab: {fileID: 2804159570129322141, guid: d2d6ed5fb67db8647aec2feba7ef207e, type: 3}
+  player: {fileID: 137938115}
   spawnTimer: 1
 --- !u!4 &1046429106
 Transform:
@@ -3294,3 +3328,4 @@ SceneRoots:
   - {fileID: 1336038348}
   - {fileID: 137938117}
   - {fileID: 566108620}
+  - {fileID: 1037046771}

@@ -5,14 +5,18 @@ using UnityEngine;
 public class YYEnemySpawner : MonoBehaviour
 {
     [SerializeField] private GameObject enemyPrefab;
-    [SerializeField] private GameObject player;
+    [SerializeField] private YYPlayer player;
     [SerializeField] private float spawnTimer = 3f;
     private Vector3 spawnPoint;
 
+    private void Awake()
+    {
+        
+    }
 
     private void Update()
     {
-        if (player == null)
+        if (YYPlayer.Instance.isDead == true)
             return;
 
         spawnTimer -= Time.deltaTime;

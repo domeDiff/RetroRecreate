@@ -1,14 +1,19 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class YYPlayer : MonoBehaviour
 {
+    public static YYPlayer Instance;
     public float moveSpeed = 5f;
 
+    public bool isDead { get; private set; }
     private Rigidbody2D rb;
     private Vector2 movement;
 
+    private void Awake()
+    {
+        Instance = this;
+    }
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -40,4 +45,11 @@ public class PlayerMovement : MonoBehaviour
     {
         rb.linearVelocity = movement * moveSpeed;
     }
+
+    public void Death()
+    {
+        isDead = true;
+    }
 }
+
+

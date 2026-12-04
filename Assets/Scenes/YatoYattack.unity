@@ -271,6 +271,7 @@ GameObject:
   - component: {fileID: 137938118}
   - component: {fileID: 137938119}
   - component: {fileID: 137938120}
+  - component: {fileID: 137938121}
   m_Layer: 0
   m_Name: player
   m_TagString: YYPlayer
@@ -412,6 +413,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
+  rb: {fileID: 0}
+  movement: {x: 0, y: 0}
 --- !u!50 &137938120
 Rigidbody2D:
   serializedVersion: 5
@@ -439,6 +442,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &137938121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137938115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f06555dd736eb541bcc66ca383ad0fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YYPlayer
+  moveSpeed: 5
 --- !u!1 &140393116
 GameObject:
   m_ObjectHideFlags: 0
@@ -1466,6 +1482,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 771676853}
   m_CullTransparentMesh: 1
+--- !u!1 &1037046770
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1037046771}
+  m_Layer: 0
+  m_Name: Level_Systme
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1037046771
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1037046770}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1046429104
 GameObject:
   m_ObjectHideFlags: 0
@@ -2583,6 +2630,7 @@ GameObject:
   - component: {fileID: 1485047290}
   - component: {fileID: 1485047291}
   - component: {fileID: 1485047292}
+  - component: {fileID: 1485047293}
   m_Layer: 0
   m_Name: WorldManager
   m_TagString: Untagged
@@ -2629,6 +2677,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f876b2635dfb47c49a7925d86843bd63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YYExpManager
+--- !u!114 &1485047293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485047289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c581dde21dc873049a11f3a01c353e81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YYPowerUPManager
+  damageMultipier: 1
+  attackSpeedMultiplier: 1
+  projectileCount: 1
+  scoreMultiplier: 1
+  moveSpeedMulitplier: 1
 --- !u!1 &1531145079
 GameObject:
   m_ObjectHideFlags: 0
@@ -3276,3 +3341,4 @@ SceneRoots:
   - {fileID: 1336038348}
   - {fileID: 137938117}
   - {fileID: 566108620}
+  - {fileID: 1037046771}

@@ -5,13 +5,31 @@ using UnityEngine;
 public class YYEnemySpawner : MonoBehaviour
 {
     [SerializeField] private GameObject enemyPrefab;
-
     [SerializeField] private float spawnTimer = 3f;
-
     private Vector3 spawnPoint;
 
+
+    private void Start()
+    {
+        GetNewSpawnPoint();
+    }
     private void Update()
     {
+        if (YYPlayer.Instance == null)
+        {
+            Debug.LogError("YYPlayer.Instance is NULL!");
+            return;
+        }
+
+        if (YYPlayer.Instance.isDead)
+            return;
+
+        if (enemyPrefab == null)
+        {
+            Debug.LogError("Enemy Prefab is NOT assigned!");
+            return;
+        }
+
         spawnTimer -= Time.deltaTime;
 
         if (spawnTimer <= 0)

@@ -35,6 +35,7 @@ public class YYEnemyMovement : MonoBehaviour
     {
         if (collision.CompareTag("YYPlayer"))
         {
+            YYPlayer.Instance.Death();
             collision.gameObject.SetActive(false);
         }
 

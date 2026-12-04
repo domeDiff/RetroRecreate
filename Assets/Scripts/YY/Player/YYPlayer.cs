@@ -1,14 +1,20 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class YYPlayer : MonoBehaviour
 {
+    public static YYPlayer Instance { get; private set; }
     public float moveSpeed = 5f;
 
+    public bool isDead { get; private set; }
     private Rigidbody2D rb;
     private Vector2 movement;
 
+    private void Awake()
+    {
+        Instance = this;
+        Debug.Log("YYPlayer Awake called! Instance assigned.");
+    }
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -38,6 +44,19 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (isDead)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         rb.linearVelocity = movement * moveSpeed;
     }
+
+    public void Death()
+    {
+        isDead = true;
+    }
 }
+
+
